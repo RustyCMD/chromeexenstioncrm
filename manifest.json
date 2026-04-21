@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "1-Click CRM Scraper",
+  "version": "1.0.0",
+  "description": "Scrape a LinkedIn profile, generate an icebreaker with OpenAI or Anthropic, and create a HubSpot contact in one click.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.hubapi.com/*"
+  ],
+  "action": {
+    "default_title": "1-Click CRM Scraper",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
