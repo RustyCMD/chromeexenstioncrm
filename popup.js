@@ -11,6 +11,7 @@
 
 const els = {
   providerBadge: document.getElementById("providerBadge"),
+  providerLabel: document.getElementById("providerLabel"),
   tabInfo: document.getElementById("tabInfo"),
   saveBtn: document.getElementById("saveBtn"),
   optionsBtn: document.getElementById("optionsBtn"),
@@ -37,7 +38,7 @@ function setStatus(kind, message) {
 /** Update the provider badge UI based on the stored preference. */
 function renderProviderBadge(provider) {
   const label = provider === "anthropic" ? "Anthropic" : "OpenAI";
-  els.providerBadge.textContent = label;
+  els.providerLabel.textContent = label;
   els.providerBadge.classList.remove("openai", "anthropic");
   els.providerBadge.classList.add(provider === "anthropic" ? "anthropic" : "openai");
 }

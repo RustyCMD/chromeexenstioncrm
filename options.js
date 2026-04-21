@@ -117,8 +117,11 @@ els.providerRadios.forEach((radio) => {
   radio.addEventListener("change", () => setSelectedProvider(radio.value));
 });
 
-document.querySelectorAll("button.toggle").forEach((btn) => {
-  btn.addEventListener("click", () => {
+document.querySelectorAll("button.reveal").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    // The button lives inside the <label>, so without this the label toggles
+    // the input's focus and the click feels off.
+    e.preventDefault();
     const target = document.getElementById(btn.dataset.target);
     if (!target) return;
     const isHidden = target.type === "password";
